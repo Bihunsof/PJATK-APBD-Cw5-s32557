@@ -16,6 +16,7 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<Reservation>), StatusCodes.Status200OK)]
     public ActionResult<IEnumerable<Reservation>> GetAll(
         [FromQuery] DateOnly? date,
         [FromQuery] ReservationStatus? status,
@@ -26,6 +27,8 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(Reservation), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public ActionResult<Reservation> GetById([FromRoute] int id)
     {
         var reservation = _reservationService.GetById(id);
@@ -36,6 +39,10 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpPost]
+    [ProducesResponseType(typeof(Reservation), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public ActionResult<Reservation> Create([FromBody] ReservationCreateUpdateDto dto)
     {
         var result = _reservationService.Create(dto);
@@ -54,6 +61,10 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public IActionResult Update([FromRoute] int id, [FromBody] ReservationCreateUpdateDto dto)
     {
         var result = _reservationService.Update(id, dto);
@@ -72,6 +83,8 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult Delete([FromRoute] int id)
     {
         var deleted = _reservationService.Delete(id);
